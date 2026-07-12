@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- skill:chrome -->
+<style>
+/* Credit line — bottom-right */
+.design-ui-credit {
+  position: fixed;
+  bottom: 12px;
+  right: 12px;
+  font: 11px/1 system-ui, sans-serif;
+  color: rgba(128,128,128,0.5);
+  pointer-events: none;
+  z-index: 2147483647;
+  transition: opacity 0.4s ease;
+  user-select: none;
+  letter-spacing: 0.02em;
+}
+
+/* Hide chrome on touch devices */
+@media (hover: none) {
+  .design-ui-credit { display: none; }
+}
+
+/* Print fixes */
+@media print {
+  * {
+    transition: none !important;
+    animation: none !important;
+    box-shadow: none !important;
+  }
+  body {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  .design-ui-credit { display: none !important; }
+}
+
+</style>
+<script>
+(function () {
+    // Design-ui pages are single compositions, so the whole body is editable.
+    function markEditable() {
+        document.body.classList.add('artifact-editable');
+    }
+
+    // Credit badge with idle-fade. Hover devices only.
+    function initChromeUI() {
+        if (!matchMedia('(hover: hover)').matches) return;
+
+        var credit = document.createElement('div');
+        credit.className = 'design-ui-credit';
+        credit.setAttribute('aria-hidden', 'true');
+        credit.innerHTML = '\u{1F49C} by ClickUp Brain';
+        document.body.appendChild(credit);
+
+        var timer = null;
+        var fade = function (out) { credit.style.opacity = out ? '0' : ''; };
+        fade(true);
+        var show = function () {
+            fade(false);
+            clearTimeout(timer);
+            timer = setTimeout(function () { fade(true); }, 3000);
+        };
+        document.addEventListener('mousemove', show);
+        show();
+    }
+
+    function init() {
+        markEditable();
+        initChromeUI();
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+    } else {
+        init();
+    }
+})();
+
+</script>
+<!-- /skill:chrome -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SOULS Sound</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --border: oklch(0.34 0.02 255 / 0.45);
+      --border-strong: oklch(0.52 0.03 255 / 0.4);
+      --text: oklch(0.93 0.01 250);
+      --text-muted: oklch(0.72 0.015 250);
+      --text-dim: oklch(0.56 0.01 250);
+      --silver: oklch(0.83 0.02 240);
+      --silver-bright: oklch(0.9 0.02 235);
+      --gold: oklch(0.82 0.13 85);
+      --danger: oklch(0.7 0.15 24);
+      --danger-bright: oklch(0.72 0.2 22);
+      --success: oklch(0.78 0.13 155);
+      --owner: oklch(0.74 0.14 300);
+      --panel-solid: oklch(0.19 0.014 260);
+      --shadow: 0 24px 64px rgba(0, 0, 0, 0.4);
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-soft: cubic-bezier(0.25, 1, 0.5, 1);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; min-height: 100vh; font-family: Inter, system-ui, sans-serif;
+      background: radial-gradient(circle at top left, rgba(198,206,220,0.1), transparent 30%), radial-gradient(circle at 82% 18%, rgba(145,151,163,0.07), transparent 26%), linear-gradient(180deg, oklch(0.16 0.012 260), oklch(0.11 0.01 260) 60%, oklch(0.09 0.01 260));
+      color: var(--text); line-height: 1.6; overflow-x: hidden; }
+    body::before { content:""; position: fixed; inset: 0; pointer-events: none; background: repeating-linear-gradient(90deg, rgba(255,255,255,0.014) 0 1px, transparent 1px 84px); mask-image: linear-gradient(180deg, rgba(0,0,0,0.7), transparent 82%); }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font: inherit; }
+    h1,h2,h3,p { margin: 0; }
+    h1,h2 { text-wrap: balance; font-family: "Space Grotesk", sans-serif; }
+    video, audio { display: block; width: 100%; }
+
+    .shell { position: relative; width: min(1180px, calc(100vw - 40px)); margin: 0 auto; padding: 24px 0 60px; }
+    .topbar { position: sticky; top: 16px; z-index: 50; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 20px; margin-bottom: 40px; border: 1px solid var(--border); border-radius: 22px; background: rgba(24,28,36,0.72); backdrop-filter: blur(18px); box-shadow: var(--shadow); }
+    .brand { display: inline-flex; align-items: center; gap: 12px; cursor: pointer; font-family: "Space Grotesk", sans-serif; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+    .brand-mark { width: 40px; height: 40px; border-radius: 13px; display: grid; place-items: center; color: var(--silver-bright); background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.22), transparent 46%), linear-gradient(160deg, rgba(255,255,255,0.14), rgba(83,91,108,0.08)); border: 1px solid rgba(255,255,255,0.18); transition: transform 400ms var(--ease-out); }
+    .brand:hover .brand-mark { transform: rotate(-8deg) scale(1.05); }
+    .brand small { color: var(--silver); font-weight: 500; letter-spacing: 0.12em; font-size: 11px; display:block; }
+    .top-actions { display: inline-flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+
+    .ghost-btn, .primary-btn { position: relative; overflow: hidden; border: 1px solid var(--border); color: var(--text); background: rgba(255,255,255,0.04); border-radius: 13px; cursor: pointer; padding: 12px 18px; transition: transform 140ms var(--ease-soft), border-color 180ms, background 180ms, opacity 180ms; }
+    .primary-btn { background: linear-gradient(135deg, rgba(239,243,250,0.15), rgba(115,123,138,0.1)); border-color: rgba(255,255,255,0.16); box-shadow: inset 0 1px 0 rgba(255,255,255,0.08); }
+    .ghost-btn:hover, .primary-btn:hover { transform: translateY(-2px); border-color: var(--border-strong); }
+    .ghost-btn:active, .primary-btn:active { transform: translateY(0) scale(0.97); }
+    .ghost-btn:disabled, .primary-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+    .btn-sm { padding: 9px 13px; border-radius: 11px; font-size: 13px; }
+    .btn-danger { color: var(--danger); border-color: rgba(220,90,80,0.3); }
+    .btn-danger:hover { border-color: var(--danger); }
+    .btn-warn { color: var(--gold); border-color: rgba(220,180,90,0.3); }
+    .btn-warn:hover { border-color: var(--gold); }
+
+    .admin-pill { display: none; align-items: center; gap: 10px; padding: 8px 8px 8px 14px; border-radius: 999px; border: 1px solid var(--border); background: rgba(255,255,255,0.04); cursor: pointer; transition: border-color 180ms, transform 140ms var(--ease-soft); }
+    .admin-pill.show { display: inline-flex; }
+    .admin-pill:hover { border-color: var(--border-strong); transform: translateY(-2px); }
+    .admin-pill .ap-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--success); box-shadow: 0 0 8px var(--success); }
+    .admin-pill.owner .ap-dot { background: var(--owner); box-shadow: 0 0 8px var(--owner); }
+    .admin-pill .ap-text { display: grid; line-height: 1.1; text-align: left; }
+    .admin-pill .ap-text b { font-size: 13px; }
+    .admin-pill .ap-text small { font-size: 11px; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.06em; }
+    .admin-pill .ap-avatar { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-size: 15px; background: linear-gradient(160deg, rgba(255,255,255,0.14), rgba(83,91,108,0.1)); border: 1px solid rgba(255,255,255,0.14); }
+
+    .view { display: none; }
+    .view.active { display: block; animation: fade 500ms var(--ease-out); }
+    @keyframes fade { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+
+    .hero { text-align: center; display: grid; gap: 18px; justify-items: center; padding: 36px 0 52px; }
+    .eyebrow { display: inline-flex; padding: 10px 16px; border-radius: 999px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); color: var(--silver); text-transform: uppercase; letter-spacing: 0.14em; font-size: 12px; animation: fade 700ms var(--ease-out) both; }
+    h1 { font-size: clamp(3.2rem, 8vw, 6rem); line-height: 0.95; letter-spacing: -0.05em; animation: fade 700ms 80ms var(--ease-out) both; }
+    .hero p { max-width: 54ch; color: var(--text-muted); font-size: 1.05rem; animation: fade 700ms 160ms var(--ease-out) both; }
+
+    .categories { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 24px; }
+    .category-card { position: relative; min-height: 340px; padding: 32px; border-radius: 30px; overflow: hidden; cursor: pointer; border: 1px solid rgba(255,255,255,0.08); background: radial-gradient(circle at 82% 16%, rgba(255,255,255,0.14), transparent 20%), linear-gradient(155deg, rgba(255,255,255,0.08), rgba(255,255,255,0.02)); display: grid; align-content: end; gap: 14px; isolation: isolate; transition: transform 260ms var(--ease-out), border-color 260ms, box-shadow 260ms; }
+    .category-card::before { content:""; position: absolute; inset: 18px; border-radius: 24px; border: 1px solid rgba(255,255,255,0.05); z-index: -1; }
+    .category-card:hover { transform: translateY(-6px); border-color: var(--border-strong); box-shadow: var(--shadow); }
+    .weapon-shape { position: absolute; top: 16%; left: -4%; width: 56%; height: 34%; border-radius: 30px; border: 1px solid rgba(255,255,255,0.06); background: linear-gradient(135deg, rgba(255,255,255,0.09), rgba(255,255,255,0.015)); transform: rotate(-10deg); transition: transform 400ms var(--ease-out); }
+    .category-card:hover .weapon-shape { transform: rotate(-4deg) scale(1.04); }
+    .weapon-shape::after { content:""; position: absolute; left: 10%; right: 34%; top: 32%; bottom: 32%; border-radius: 16px; background: rgba(255,255,255,0.08); }
+    .chip { width: fit-content; padding: 8px 13px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.08); background: rgba(255,255,255,0.04); color: var(--silver); font-size: 13px; }
+    .category-card h2 { font-size: 2.3rem; letter-spacing: -0.03em; }
+    .category-card p { color: var(--text-muted); max-width: 40ch; }
+    .card-count { color: var(--text-dim); font-size: 14px; }
+
+    .cat-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; margin-bottom: 28px; }
+    .cat-head h2 { font-size: clamp(2.2rem, 5vw, 3.4rem); letter-spacing: -0.04em; }
+    .cat-head p { color: var(--text-muted); }
+    .back-link { display: inline-flex; align-items: center; gap: 8px; color: var(--text-muted); cursor: pointer; padding: 10px 15px; border-radius: 12px; border: 1px solid var(--border); background: rgba(255,255,255,0.03); transition: border-color 180ms, color 180ms, transform 140ms var(--ease-soft); margin-bottom: 16px; }
+    .back-link:hover { color: var(--text); border-color: var(--border-strong); transform: translateX(-3px); }
+
+    .clips { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 22px; align-items: start; }
+    .empty { grid-column: 1/-1; text-align: center; padding: 64px 24px; border-radius: 24px; border: 1px dashed rgba(255,255,255,0.12); color: var(--text-dim); }
+    .empty strong { color: var(--text-muted); display: block; margin-bottom: 6px; font-size: 1.1rem; }
+
+    .clip-card { border-radius: 26px; border: 1px solid rgba(255,255,255,0.08); background: linear-gradient(180deg, rgba(28,32,40,0.82), rgba(18,21,27,0.92)); overflow: hidden; display: grid; transition: transform 240ms var(--ease-out), border-color 240ms, box-shadow 240ms; animation: fade 500ms var(--ease-out) both; }
+    .clip-card:hover { transform: translateY(-4px); border-color: var(--border-strong); box-shadow: var(--shadow); }
+    .clip-media { position: relative; width: 100%; overflow: hidden; background: #05060a; display: grid; place-items: center; }
+    .clip-media.no-media { aspect-ratio: 16/9; background: radial-gradient(circle at 28% 26%, rgba(255,255,255,0.12), transparent 22%), linear-gradient(145deg, rgba(220,226,236,0.08), rgba(66,72,84,0.1)); }
+    .clip-media video { width: 100%; height: 100%; max-height: 68vh; object-fit: contain; background: #05060a; }
+    .media-placeholder { position: absolute; inset: 0; display: grid; place-items: center; color: var(--text-dim); font-size: 13px; gap: 8px; text-align: center; }
+    .media-placeholder .ic { font-size: 30px; }
+    .badge-vis { position: absolute; top: 14px; left: 14px; z-index: 3; padding: 6px 11px; border-radius: 999px; font-size: 12px; backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.12); background: rgba(14,16,20,0.66); color: var(--silver); }
+    .badge-vis.private { color: var(--gold); border-color: rgba(220,180,90,0.3); }
+    .badge-stack { position: absolute; top: 14px; right: 14px; z-index: 3; display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+    .badge-res { padding: 6px 11px; border-radius: 999px; font-size: 11px; backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.12); background: rgba(14,16,20,0.66); color: var(--text-muted); letter-spacing: 0.02em; }
+    /* NEW / Exclusive badge: transparent silver glass, subtle and premium */
+    .badge-new { display: inline-flex; align-items: center; gap: 8px; padding: 7px 13px; border-radius: 999px; font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; white-space: nowrap;
+      color: var(--silver-bright);
+      background: linear-gradient(135deg, rgba(226,231,240,0.16), rgba(150,158,172,0.06));
+      border: 1px solid rgba(226,231,240,0.22);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.16), 0 6px 20px rgba(0,0,0,0.28);
+      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
+    .badge-new .pulse { width: 6px; height: 6px; border-radius: 50%; background: rgba(226,231,240,0.85); position: relative; }
+    .badge-new .pulse::after { content:""; position: absolute; inset: -4px; border-radius: 50%; border: 1px solid rgba(226,231,240,0.4); animation: pulseRing 2s var(--ease-out) infinite; }
+    @keyframes pulseRing { 0% { transform: scale(0.6); opacity: 0.9; } 100% { transform: scale(2); opacity: 0; } }
+
+    .clip-body { padding: 20px; display: grid; gap: 15px; }
+    .clip-title { font-size: 1.25rem; font-family: "Space Grotesk", sans-serif; }
+    .clip-meta { display: flex; align-items: center; gap: 10px; color: var(--text-dim); font-size: 13px; flex-wrap: wrap; }
+    .clip-meta .dot { width: 4px; height: 4px; border-radius: 50%; background: var(--text-dim); }
+    .clip-footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,0.05); flex-wrap: wrap; }
+    .stars { display: inline-flex; gap: 4px; align-items: center; }
+    .star { cursor: pointer; font-size: 20px; line-height: 1; color: rgba(255,255,255,0.22); transition: color 140ms, transform 140ms var(--ease-soft); }
+    .star:hover { transform: scale(1.15); }
+    .star.on { color: var(--gold); }
+    .rating-info { color: var(--text-dim); font-size: 13px; margin-left: 8px; }
+
+    .dash-head { margin-bottom: 24px; }
+    .dash-head h2 { font-size: clamp(2rem, 4vw, 3rem); letter-spacing: -0.04em; }
+    .dash-head p { color: var(--text-muted); margin-top: 6px; }
+    .stats-grid { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 16px; margin-bottom: 24px; }
+    .stat { padding: 20px; border-radius: 22px; border: 1px solid rgba(255,255,255,0.07); background: rgba(255,255,255,0.03); display: grid; gap: 6px; transition: transform 200ms var(--ease-out), border-color 200ms; }
+    .stat:hover { transform: translateY(-3px); border-color: var(--border-strong); }
+    .stat span { color: var(--text-dim); font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; }
+    .stat strong { font-size: 1.9rem; font-family: "Space Grotesk", sans-serif; }
+
+    .tabs { display: inline-flex; gap: 6px; padding: 6px; border-radius: 16px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.06); margin-bottom: 24px; flex-wrap: wrap; }
+    .tab { padding: 11px 18px; border-radius: 12px; cursor: pointer; color: var(--text-muted); border: 1px solid transparent; transition: background 180ms, color 180ms, transform 140ms var(--ease-soft); }
+    .tab:active { transform: scale(0.96); }
+    .tab.active { color: var(--text); background: rgba(255,255,255,0.06); border-color: rgba(255,255,255,0.08); }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; animation: fade 400ms var(--ease-out); }
+
+    .dash-grid { display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 24px; align-items: start; }
+    .panel { padding: 24px; border-radius: 26px; border: 1px solid var(--border); background: linear-gradient(180deg, rgba(28,32,40,0.82), rgba(18,21,27,0.92)); box-shadow: var(--shadow); }
+    .panel-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 20px; }
+    .panel h3 { font-size: 1.3rem; font-family: "Space Grotesk", sans-serif; margin-bottom: 4px; }
+    .panel .sub { color: var(--text-dim); font-size: 14px; }
+    .field { display: grid; gap: 8px; margin-bottom: 16px; }
+    .field label { color: var(--text-muted); font-size: 14px; }
+    .field input, .field select, .field textarea { padding: 13px 15px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.08); background: var(--panel-solid); color: var(--text); outline: none; transition: border-color 180ms; }
+    .field textarea { min-height: 84px; resize: vertical; }
+    .field input:focus-visible, .field select:focus-visible, .field textarea:focus-visible { border-color: var(--border-strong); }
+    .field select { appearance: none; -webkit-appearance: none; background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23b8bfcb' stroke-width='2.4'><path d='M6 9l6 6 6-6'/></svg>"); background-repeat: no-repeat; background-position: right 15px center; padding-right: 42px; cursor: pointer; }
+    .field select option { background: var(--panel-solid); color: var(--text); }
+    .pw-wrap { position: relative; }
+    .pw-wrap input { width: 100%; padding-right: 44px; }
+    .pw-toggle { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); background: transparent; border: 0; cursor: pointer; color: var(--text-dim); padding: 6px; border-radius: 8px; }
+    .checkbox-row { display: flex; align-items: center; gap: 10px; cursor: pointer; color: var(--text-muted); font-size: 14px; user-select: none; }
+    .checkbox-row input { width: 18px; height: 18px; accent-color: oklch(0.78 0.06 240); cursor: pointer; }
+    .drop-zone { position: relative; border-radius: 16px; border: 1px dashed rgba(255,255,255,0.16); background: rgba(255,255,255,0.02); padding: 20px; text-align: center; cursor: pointer; color: var(--text-dim); font-size: 14px; transition: border-color 180ms, background 180ms; }
+    .drop-zone:hover, .drop-zone.drag { border-color: var(--border-strong); background: rgba(255,255,255,0.04); color: var(--text-muted); }
+    .drop-zone strong { color: var(--text); display: block; margin-bottom: 4px; }
+    .drop-zone.filled { border-style: solid; border-color: rgba(120,200,160,0.35); color: var(--success); }
+    .drop-zone.error { border-color: rgba(220,90,80,0.5); color: var(--danger); }
+    .drop-zone input[type=file] { display: none; }
+    .file-info { margin-top: 8px; padding: 12px 14px; border-radius: 14px; background: rgba(120,200,160,0.06); border: 1px solid rgba(120,200,160,0.2); display: none; gap: 6px; font-size: 13px; }
+    .file-info.show { display: grid; }
+    .file-info .fi-row { display: flex; justify-content: space-between; gap: 12px; color: var(--text-muted); }
+    .file-info .fi-row b { color: var(--text); font-weight: 600; }
+    .upload-progress { height: 8px; border-radius: 999px; background: rgba(255,255,255,0.08); overflow: hidden; margin-top: 8px; display: none; }
+    .upload-progress.show { display: block; }
+    .upload-progress span { display: block; height: 100%; width: 0%; border-radius: inherit; background: linear-gradient(90deg, rgba(120,200,160,0.5), rgba(120,200,160,0.9)); transition: width 120ms linear; }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .list { display: grid; gap: 12px; }
+    .row { display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-radius: 16px; border: 1px solid rgba(255,255,255,0.06); background: rgba(255,255,255,0.03); transition: transform 180ms var(--ease-out), border-color 180ms; }
+    .row:hover { transform: translateX(3px); border-color: var(--border-strong); }
+    .row.banned { border-color: rgba(220,90,80,0.3); background: rgba(220,90,80,0.05); }
+    .row-thumb { width: 64px; height: 44px; border-radius: 10px; overflow: hidden; flex-shrink: 0; background: linear-gradient(145deg, rgba(220,226,236,0.1), rgba(66,72,84,0.12)); display:grid; place-items:center; color: var(--text-dim); font-size: 18px; }
+    .row-thumb video { width: 100%; height: 100%; object-fit: cover; }
+    .row .info { flex: 1; min-width: 0; }
+    .row .info b { display: flex; align-items: center; gap: 8px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .row .info small { color: var(--text-dim); }
+    .row-actions { display: inline-flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+    .tag { padding: 3px 9px; border-radius: 999px; font-size: 11px; border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.04); color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.06em; }
+    .tag.owner { color: var(--owner); border-color: rgba(190,130,240,0.35); }
+    .tag.admin { color: var(--success); border-color: rgba(120,200,160,0.35); }
+    .tag.private { color: var(--gold); border-color: rgba(220,180,90,0.35); }
+    .tag.banned { color: var(--danger); border-color: rgba(220,90,80,0.4); background: rgba(220,90,80,0.08); }
+    .tag.new { color: var(--silver-bright); background: linear-gradient(135deg, rgba(226,231,240,0.14), rgba(150,158,172,0.05)); border-color: rgba(226,231,240,0.22); }
+    .clickable { cursor: pointer; }
+    .search-box { display: flex; align-items: center; gap: 10px; padding: 12px 15px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.08); background: rgba(255,255,255,0.03); margin-bottom: 16px; }
+    .search-box input { flex: 1; background: transparent; border: 0; color: var(--text); outline: none; }
+
+    .activity { display: grid; gap: 10px; }
+    .act-item { display: flex; gap: 12px; align-items: flex-start; padding: 12px 14px; border-radius: 14px; background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.05); font-size: 14px; }
+    .act-item .ai { width: 32px; height: 32px; border-radius: 10px; display: grid; place-items: center; flex-shrink: 0; background: rgba(255,255,255,0.05); }
+    .act-item small { color: var(--text-dim); display: block; }
+
+    .profile-head { display: flex; align-items: center; gap: 20px; padding: 24px; border-radius: 26px; border: 1px solid var(--border); background: linear-gradient(135deg, rgba(255,255,255,0.05), rgba(255,255,255,0.02)); margin-bottom: 24px; }
+    .profile-avatar { width: 72px; height: 72px; border-radius: 22px; display: grid; place-items: center; font-size: 30px; background: linear-gradient(160deg, rgba(255,255,255,0.14), rgba(83,91,108,0.1)); border: 1px solid rgba(255,255,255,0.16); }
+    .profile-head h2 { font-size: 1.9rem; }
+    .profile-head .meta { color: var(--text-muted); font-size: 14px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-top: 4px; }
+
+    .skeleton { position: relative; overflow: hidden; background: rgba(255,255,255,0.04); border-radius: 16px; }
+    .skeleton::after { content:""; position: absolute; inset: 0; transform: translateX(-100%); background: linear-gradient(90deg, transparent, rgba(255,255,255,0.08), transparent); animation: shimmer 1.4s infinite; }
+    @keyframes shimmer { 100% { transform: translateX(100%); } }
+    .sk-card { border-radius: 26px; height: 340px; }
+
+    dialog { border: 1px solid var(--border); border-radius: 28px; padding: 0; width: min(460px, calc(100vw - 32px)); background: linear-gradient(180deg, rgba(30,34,42,0.96), rgba(18,21,27,0.98)); color: var(--text); box-shadow: var(--shadow); }
+    dialog::backdrop { background: rgba(8,9,12,0.72); backdrop-filter: blur(6px); }
+    dialog[open] { animation: pop 340ms var(--ease-out); }
+    dialog.closing { animation: popOut 220ms var(--ease-soft) forwards; }
+    dialog.closing::backdrop { animation: fadeOut 220ms ease forwards; }
+    @keyframes pop { from { opacity: 0; transform: translateY(16px) scale(0.97); } to { opacity: 1; transform: translateY(0) scale(1); } }
+    @keyframes popOut { to { opacity: 0; transform: translateY(12px) scale(0.97); } }
+    @keyframes fadeOut { to { opacity: 0; } }
+    .modal-body { padding: 28px; display: grid; gap: 16px; }
+    .modal-head { display: grid; gap: 8px; }
+    .modal-head span { color: var(--silver); text-transform: uppercase; letter-spacing: 0.12em; font-size: 12px; }
+    .modal-head h3 { font-size: 1.7rem; font-family: "Space Grotesk", sans-serif; }
+    .modal-head p { color: var(--text-muted); font-size: 14px; }
+    .modal-actions { display: flex; gap: 12px; margin-top: 4px; }
+    .modal-actions .primary-btn, .modal-actions .ghost-btn { flex: 1; text-align: center; }
+    .form-msg { font-size: 13px; min-height: 18px; color: var(--danger); }
+    .form-msg.ok { color: var(--success); }
+
+    .danger-icon { width: 64px; height: 64px; border-radius: 20px; display: grid; place-items: center; font-size: 30px; margin: 0 auto; background: radial-gradient(circle at 35% 30%, rgba(230,110,100,0.25), transparent 60%), rgba(220,90,80,0.1); border: 1px solid rgba(220,90,80,0.32); animation: dangerPulse 2s ease-in-out infinite; }
+    @keyframes dangerPulse { 0%,100% { box-shadow: 0 0 0 0 rgba(220,90,80,0.25); } 50% { box-shadow: 0 0 0 12px rgba(220,90,80,0); } }
+    .delete-target { padding: 12px 16px; border-radius: 14px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.07); font-size: 14px; color: var(--text-muted); text-align: center; }
+    .delete-target b { color: var(--text); }
+    .btn-confirm-del { flex: 1; border: 1px solid rgba(220,90,80,0.4); background: linear-gradient(135deg, rgba(220,90,80,0.22), rgba(180,60,55,0.14)); color: oklch(0.86 0.08 24); border-radius: 13px; padding: 13px 18px; cursor: pointer; transition: transform 140ms var(--ease-soft), border-color 180ms, background 180ms; }
+    .btn-confirm-del:hover { transform: translateY(-2px); border-color: var(--danger); background: linear-gradient(135deg, rgba(220,90,80,0.32), rgba(180,60,55,0.2)); }
+    .btn-confirm-del:active { transform: scale(0.97); }
+
+    .toast-stack { position: fixed; right: 24px; bottom: 24px; display: grid; gap: 12px; width: min(360px, calc(100vw - 32px)); z-index: 400; }
+    .toast { padding: 15px 17px; border-radius: 16px; border: 1px solid rgba(255,255,255,0.08); background: rgba(18,21,27,0.92); backdrop-filter: blur(18px); box-shadow: var(--shadow); display: flex; gap: 12px; align-items: flex-start; animation: slideUp 500ms var(--ease-out) both; }
+    .toast .tc { width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center; flex-shrink: 0; }
+    .toast.ok .tc { background: rgba(120,200,160,0.14); color: var(--success); }
+    .toast.err .tc { background: rgba(220,90,80,0.14); color: var(--danger); }
+    .toast.info .tc { background: rgba(255,255,255,0.08); color: var(--silver); }
+    .toast strong { font-size: 0.95rem; display: block; }
+    .toast span { color: var(--text-muted); font-size: 13px; }
+    @keyframes slideUp { from { opacity: 0; transform: translateY(16px) scale(0.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
+
+    .login-overlay { position: fixed; inset: 0; z-index: 999; display: none; align-items: center; justify-content: center; }
+    .login-overlay.show { display: flex; }
+    .login-overlay .bg { position: absolute; inset: 0; background: rgba(8,9,12,0.82); backdrop-filter: blur(10px); animation: fade 300ms ease both; }
+    .login-anim { position: relative; display: grid; justify-items: center; gap: 22px; text-align: center; }
+    .rings { position: relative; width: 128px; height: 128px; }
+    .rings i { position: absolute; inset: 0; border-radius: 50%; border: 2px solid transparent; }
+    .rings i:nth-child(1) { border-top-color: var(--silver-bright); border-right-color: rgba(200,208,220,0.4); animation: spin 900ms linear infinite; }
+    .rings i:nth-child(2) { inset: 16px; border-bottom-color: var(--silver); border-left-color: rgba(200,208,220,0.3); animation: spin 1200ms linear infinite reverse; }
+    .rings i:nth-child(3) { inset: 32px; border-top-color: rgba(255,255,255,0.55); animation: spin 700ms linear infinite; }
+    .rings .core { position: absolute; inset: 44px; border-radius: 50%; display: grid; place-items: center; font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: 1.4rem; color: var(--silver-bright); background: radial-gradient(circle at 35% 30%, rgba(255,255,255,0.25), transparent 55%), linear-gradient(160deg, rgba(255,255,255,0.12), rgba(83,91,108,0.1)); border: 1px solid rgba(255,255,255,0.2); }
+    .login-anim.done .rings i { animation-play-state: paused; opacity: 0; transition: opacity 300ms; }
+    .login-anim .check { position: absolute; inset: 0; margin: auto; width: 128px; height: 128px; display: grid; place-items: center; opacity: 0; transform: scale(0.6); }
+    .login-anim.done .check { opacity: 1; transform: scale(1); transition: opacity 400ms var(--ease-out), transform 500ms var(--ease-out); }
+    .check svg { width: 96px; height: 96px; }
+    .check circle { fill: none; stroke: var(--success); stroke-width: 4; stroke-dasharray: 289; stroke-dashoffset: 289; }
+    .check path { fill: none; stroke: var(--success); stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 60; stroke-dashoffset: 60; }
+    .login-anim.done .check circle { animation: draw 500ms var(--ease-out) forwards; }
+    .login-anim.done .check path { animation: draw 400ms 300ms var(--ease-out) forwards; }
+    @keyframes draw { to { stroke-dashoffset: 0; } }
+    .login-anim .status { font-family: "Space Grotesk", sans-serif; font-size: 1.15rem; }
+    .login-anim .sub2 { color: var(--text-muted); font-size: 14px; margin-top: -12px; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .banned-screen { position: fixed; inset: 0; z-index: 1000; display: none; align-items: center; justify-content: center; text-align: center; padding: 24px;
+      background: radial-gradient(circle at 50% 30%, rgba(120,20,18,0.4), transparent 55%), rgba(6,7,10,0.97); backdrop-filter: blur(6px); }
+    .banned-screen.show { display: flex; animation: fade 400ms var(--ease-out); }
+    .banned-box { display: grid; gap: 18px; justify-items: center; max-width: 30ch; }
+    .banned-mark { width: 96px; height: 96px; border-radius: 28px; display: grid; place-items: center; font-size: 48px; border: 1px solid rgba(220,90,80,0.4); background: rgba(220,90,80,0.1); animation: dangerPulse 1.8s ease-in-out infinite; }
+    .banned-box h2 { font-size: 3rem; letter-spacing: -0.04em; color: var(--danger-bright); text-transform: uppercase; }
+    .banned-box p { color: var(--text-muted); }
+
+    .footer-note { margin-top: 44px; text-align: center; color: var(--text-dim); font-size: 14px; }
+
+    @media (max-width: 900px) { .dash-grid { grid-template-columns: 1fr; } .stats-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 760px) { .categories, .clips, .two-col { grid-template-columns: 1fr; } .topbar { flex-wrap: wrap; } .category-card { min-height: 280px; padding: 24px; } .profile-head { flex-direction: column; text-align: center; } }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand" id="brandHome"><div class="brand-mark">S</div><span>SOULS<small>Sound</small></span></div>
+      <div class="top-actions">
+        <div class="admin-pill" id="adminPill" title="Open Admin Panel">
+          <span class="ap-dot"></span>
+          <span class="ap-text"><b>Admin Panel</b><small id="apName">Xalmarii</small></span>
+          <span class="ap-avatar" id="apAvatar">👑</span>
+        </div>
+        <button class="ghost-btn" id="openRoom" style="display:none;">Private Room</button>
+        <button class="ghost-btn" id="openPrivate">Private Login</button>
+        <button class="primary-btn" id="openAdmin">Login</button>
+      </div>
+    </header>
+
+    <div class="view active" id="view-home">
+      <section class="hero">
+        <span class="eyebrow">weapon sound library</span>
+        <h1>SOULS Sound</h1>
+        <p>Pick a weapon to browse clips uploaded by the team. Everyone can watch. Private packs download for private members only.</p>
+      </section>
+      <div class="categories">
+        <article class="category-card" data-cat="mk2"><div class="weapon-shape"></div><span class="chip">category 01</span><h2>MK2 Pistol</h2><p>Video demos and downloadable packs for the MK2 Pistol.</p><span class="card-count" id="count-mk2"></span></article>
+        <article class="category-card" data-cat="heavy"><div class="weapon-shape" style="top:20%; width:60%; transform: rotate(-6deg);"></div><span class="chip">category 02</span><h2>Heavy Pistol</h2><p>Video demos and downloadable packs for the Heavy Pistol.</p><span class="card-count" id="count-heavy"></span></article>
+      </div>
+    </div>
+
+    <div class="view" id="view-category">
+      <div class="cat-head">
+        <div><span class="back-link" data-back="view-home">← Back to library</span><h2 id="catTitle">MK2 Pistol</h2><p>Watch, rate, and download.</p></div>
+        <span class="chip" id="catCount">0 clips</span>
+      </div>
+      <div class="clips" id="clipsGrid"></div>
+    </div>
+
+    <div class="view" id="view-room">
+      <div class="dash-head"><span class="back-link" data-back="view-home">← Back to library</span><h2>Private Room</h2><p>All private clips in one place. Download is available for private members.</p></div>
+      <div class="clips" id="roomGrid"></div>
+    </div>
+
+    <div class="view" id="view-profile">
+      <div class="dash-head"><span class="back-link" data-back="view-dash">← Back to dashboard</span></div>
+      <div class="profile-head" id="profileHead"></div>
+      <div class="clips" id="profileGrid"></div>
+    </div>
+
+    <div class="view" id="view-dash">
+      <div class="dash-head"><span class="back-link" data-back="view-home">← Back to library</span><h2>Admin Panel</h2><p id="dashSub">Full control: uploads, content, and user access.</p></div>
+      <div class="stats-grid">
+        <div class="stat"><span>Total users</span><strong id="statUsers">0</strong></div>
+        <div class="stat"><span>Total uploads</span><strong id="statTotal">0</strong></div>
+        <div class="stat"><span>Storage used</span><strong id="statStorage">0 B</strong></div>
+        <div class="stat"><span>Private clips</span><strong id="statPrivate">0</strong></div>
+      </div>
+      <div class="tabs">
+        <div class="tab active" data-tab="uploads">Uploads</div>
+        <div class="tab" data-tab="library">All Sounds</div>
+        <div class="tab" data-tab="activity">Activity</div>
+        <div class="tab" data-tab="users" id="tabUsers">User Management</div>
+      </div>
+
+      <div class="tab-panel active" id="panel-uploads">
+        <div class="dash-grid">
+          <div class="panel">
+            <h3>New upload</h3>
+            <p class="sub" style="margin-bottom:20px;">Add a video and a WinRAR pack. Files are stored exactly as uploaded, no compression.</p>
+            <div class="field"><label>Title</label><input id="upTitle" placeholder="e.g. MK2 suppressed single shot" /></div>
+            <div class="two-col">
+              <div class="field"><label>Category</label><select id="upCat"><option value="mk2">MK2 Pistol</option><option value="heavy">Heavy Pistol</option></select></div>
+              <div class="field"><label>Visibility</label><select id="upVis"><option value="public">Public</option><option value="private">Private</option></select></div>
+            </div>
+            <div class="field"><label>Video (optional)</label><label class="drop-zone" id="dropVideo"><strong>Drop video or click to browse</strong>MP4, WebM, MOV<input type="file" id="fileVideo" accept="video/*" /></label><div class="file-info" id="infoVideo"></div></div>
+            <div class="field"><label>Download pack (WinRAR, optional)</label><label class="drop-zone" id="dropRar"><strong>Drop .rar or click to browse</strong>RAR, ZIP, 7Z<input type="file" id="fileRar" accept=".rar,.zip,.7z" /></label><div class="file-info" id="infoRar"></div></div>
+            <div class="upload-progress" id="upProgress"><span></span></div>
+            <button class="primary-btn" id="publishBtn" style="width:100%; margin-top:8px;">Publish upload</button>
+          </div>
+          <div class="panel">
+            <h3>Manage uploads</h3>
+            <p class="sub" style="margin-bottom:20px;">Search, view, download, edit, or delete.</p>
+            <div class="search-box"><span>⌕</span><input id="searchUploads" placeholder="Search by title or category" /></div>
+            <div class="list" id="uploadList"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tab-panel" id="panel-library">
+        <div class="panel">
+          <h3>All uploaded sounds</h3>
+          <p class="sub" style="margin-bottom:20px;">Every upload across the platform. Play, view, or download any file at original quality.</p>
+          <div class="search-box"><span>⌕</span><input id="searchLibrary" placeholder="Search all sounds" /></div>
+          <div class="list" id="libraryList"></div>
+        </div>
+      </div>
+
+      <div class="tab-panel" id="panel-activity">
+        <div class="dash-grid">
+          <div class="panel"><h3>Recent uploads</h3><p class="sub" style="margin-bottom:20px;">Latest content added to the library.</p><div class="list" id="recentUploads"></div></div>
+          <div class="panel">
+            <div class="panel-head">
+              <div><h3>Recent activity</h3><p class="sub">Logins, uploads, deletions, and account changes.</p></div>
+              <button class="ghost-btn btn-sm btn-danger" id="clearLogBtn">Clear log</button>
+            </div>
+            <div class="activity" id="activityLog"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tab-panel" id="panel-users">
+        <div class="dash-grid">
+          <div class="panel">
+            <h3>Create account</h3>
+            <p class="sub" style="margin-bottom:20px;">Set username, password, and role. Owner only.</p>
+            <div class="field"><label>Username</label><input id="nuUser" placeholder="e.g. player_one" autocomplete="off" /></div>
+            <div class="field"><label>Password</label><div class="pw-wrap"><input type="password" id="nuPass" placeholder="Set a password" autocomplete="new-password" /><button class="pw-toggle" data-pw="nuPass">👁</button></div></div>
+            <div class="field"><label>Role</label><select id="nuRole"><option value="private">Private (can download private packs)</option><option value="admin">Admin (upload + manage clips)</option></select></div>
+            <button class="primary-btn" id="createUserBtn" style="width:100%; margin-top:4px;">Create account</button>
+          </div>
+          <div class="panel">
+            <h3>All accounts</h3>
+            <p class="sub" style="margin-bottom:20px;">Click an account to open its profile. Manage roles, ban, or delete. Owner only.</p>
+            <div class="search-box"><span>⌕</span><input id="searchUsers" placeholder="Search accounts" /></div>
+            <div class="list" id="userList"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <p class="footer-note">SOULS Sound · Access controlled by the owner · Files stored at original quality</p>
+  </div>
+
+  <dialog id="adminModal">
+    <div class="modal-body">
+      <div class="modal-head"><span>account access</span><h3>Login</h3><p>Sign in with your username and password.</p></div>
+      <div class="field"><label>Username</label><input type="text" id="adminUser" autocomplete="off" /></div>
+      <div class="field"><label>Password</label><div class="pw-wrap"><input type="password" id="adminPass" autocomplete="off" /><button class="pw-toggle" data-pw="adminPass">👁</button></div></div>
+      <label class="checkbox-row"><input type="checkbox" id="adminRemember" /> Remember this device</label>
+      <div class="form-msg" id="adminMsg"></div>
+      <div class="modal-actions"><button class="ghost-btn" data-close="adminModal">Cancel</button><button class="primary-btn" id="adminSubmit">Sign in</button></div>
+    </div>
+  </dialog>
+
+  <dialog id="privateModal">
+    <div class="modal-body">
+      <div class="modal-head"><span>private access</span><h3>Private Login</h3><p>Sign in to download private packs.</p></div>
+      <div class="field"><label>Username</label><input type="text" id="privUser" autocomplete="off" /></div>
+      <div class="field"><label>Password</label><div class="pw-wrap"><input type="password" id="privPass" autocomplete="off" /><button class="pw-toggle" data-pw="privPass">👁</button></div></div>
+      <label class="checkbox-row"><input type="checkbox" id="privRemember" /> Remember this device</label>
+      <div class="form-msg" id="privMsg"></div>
+      <div class="modal-actions"><button class="ghost-btn" data-close="privateModal">Cancel</button><button class="primary-btn" id="privSubmit">Sign in</button></div>
+    </div>
+  </dialog>
+
+  <dialog id="editModal">
+    <div class="modal-body">
+      <div class="modal-head"><span>edit upload</span><h3>Edit details</h3><p>Update the title, category, and visibility.</p></div>
+      <div class="field"><label>Title</label><input type="text" id="editTitle" autocomplete="off" /></div>
+      <div class="two-col">
+        <div class="field"><label>Category</label><select id="editCat"><option value="mk2">MK2 Pistol</option><option value="heavy">Heavy Pistol</option></select></div>
+        <div class="field"><label>Visibility</label><select id="editVis"><option value="public">Public</option><option value="private">Private</option></select></div>
+      </div>
+      <div class="form-msg" id="editMsg"></div>
+      <div class="modal-actions"><button class="ghost-btn" id="cancelEdit">Cancel</button><button class="primary-btn" id="saveEdit">Save changes</button></div>
+    </div>
+  </dialog>
+
+  <dialog id="deleteModal">
+    <div class="modal-body">
+      <div class="danger-icon">🗑</div>
+      <div class="modal-head" style="text-align:center; justify-items:center;"><h3>Delete permanently?</h3><p>This action cannot be undone.</p></div>
+      <div class="delete-target" id="deleteTarget"></div>
+      <div class="modal-actions">
+        <button class="ghost-btn" id="cancelDelete">Cancel</button>
+        <button class="btn-confirm-del" id="confirmDelete">Confirm Delete</button>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="login-overlay" id="loginOverlay">
+    <div class="bg"></div>
+    <div class="login-anim" id="loginAnim">
+      <div class="rings"><i></i><i></i><i></i><div class="core">S</div>
+        <div class="check"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46"/><path d="M30 52 L45 66 L72 36"/></svg></div>
+      </div>
+      <div><div class="status" id="loginStatus">Authenticating…</div><div class="sub2" id="loginSub">Verifying credentials</div></div>
+    </div>
+  </div>
+
+  <div class="banned-screen" id="bannedScreen">
+    <div class="banned-box">
+      <div class="banned-mark">⛔</div>
+      <h2>You are banned</h2>
+      <p>Your account has been banned by the owner. You cannot access SOULS Sound.</p>
+      <button class="ghost-btn" id="bannedBack">Back to login</button>
+    </div>
+  </div>
+
+  <div class="toast-stack" id="toastStack"></div>
+
+  <script>
+  "use strict";
+  const DB_NAME="souls_sound_db", DB_VER=1; let db=null;
+  function openDB(){ return new Promise((resolve,reject)=>{ const req=indexedDB.open(DB_NAME,DB_VER);
+    req.onupgradeneeded=(e)=>{ const d=e.target.result;
+      if(!d.objectStoreNames.contains("users")) d.createObjectStore("users",{keyPath:"user"});
+      if(!d.objectStoreNames.contains("uploads")) d.createObjectStore("uploads",{keyPath:"id"});
+      if(!d.objectStoreNames.contains("activity")) d.createObjectStore("activity",{keyPath:"id"});
+      if(!d.objectStoreNames.contains("meta")) d.createObjectStore("meta",{keyPath:"key"}); };
+    req.onsuccess=()=>resolve(req.result); req.onerror=()=>reject(req.error); }); }
+  function tx(s,m){ return db.transaction(s,m).objectStore(s); }
+  function idbGetAll(s){ return new Promise((res,rej)=>{ const r=tx(s,"readonly").getAll(); r.onsuccess=()=>res(r.result||[]); r.onerror=()=>rej(r.error); }); }
+  function idbGet(s,k){ return new Promise((res,rej)=>{ const r=tx(s,"readonly").get(k); r.onsuccess=()=>res(r.result); r.onerror=()=>rej(r.error); }); }
+  function idbPut(s,v){ return new Promise((res,rej)=>{ const r=tx(s,"readwrite").put(v); r.onsuccess=()=>res(); r.onerror=()=>rej(r.error); }); }
+  function idbDel(s,k){ return new Promise((res,rej)=>{ const r=tx(s,"readwrite").delete(k); r.onsuccess=()=>res(); r.onerror=()=>rej(r.error); }); }
+  function idbClear(s){ return new Promise((res,rej)=>{ const r=tx(s,"readwrite").clear(); r.onsuccess=()=>res(); r.onerror=()=>rej(r.error); }); }
+
+  const catNames={ mk2:"MK2 Pistol", heavy:"Heavy Pistol" };
+  let users=[], uploads=[], activity=[], session=null;
+  const objectURLs=[];
+  const OWNER={ user:"Xalmarii", pass:"Xalmarii55655092", role:"owner", created:Date.now(), banned:false };
+  const REMEMBER_KEY="souls_remember_v2";
+  const DAY_MS=86400000;
+
+  let audioCtx=null;
+  function actx(){ audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)(); return audioCtx; }
+  function blip(f=420,d=0.08,t="sine",v=0.06){ try{const c=actx(),n=c.currentTime,o=c.createOscillator(),g=c.createGain();o.type=t;o.frequency.setValueAtTime(f,n);o.frequency.exponentialRampToValueAtTime(f*0.75,n+d);g.gain.setValueAtTime(0.0001,n);g.gain.exponentialRampToValueAtTime(v,n+0.01);g.gain.exponentialRampToValueAtTime(0.0001,n+d);o.connect(g).connect(c.destination);o.start(n);o.stop(n+d);}catch(e){} }
+  const S={ tap:()=>blip(440,0.06,"triangle",0.05), login:()=>{blip(360,0.09,"sine",0.05);setTimeout(()=>blip(540,0.09,"sine",0.05),80);}, success:()=>{blip(540,0.09,"sine",0.05);setTimeout(()=>blip(800,0.12,"sine",0.05),110);}, error:()=>blip(170,0.18,"sawtooth",0.05), star:()=>blip(880,0.05,"triangle",0.05) };
+
+  function fmtBytes(b){ if(!b) return "0 B"; const u=["B","KB","MB","GB"]; const i=Math.floor(Math.log(b)/Math.log(1024)); return (b/Math.pow(1024,i)).toFixed(i?1:0)+" "+u[i]; }
+  function fmtDate(ts){ return new Date(ts).toLocaleDateString("en-US",{month:"short",day:"2-digit",year:"numeric"}); }
+  function fmtDateTime(ts){ return new Date(ts).toLocaleString("en-US",{month:"short",day:"2-digit",hour:"2-digit",minute:"2-digit"}); }
+  function fmtDuration(sec){ if(!sec||!isFinite(sec)) return ""; const m=Math.floor(sec/60), s=Math.round(sec%60); return m+":"+String(s).padStart(2,"0"); }
+  function orientLabel(w,h){ if(!w||!h) return ""; if(h>w) return "Vertical"; if(w>h) return "Horizontal"; return "Square"; }
+  function isNew(ts){ if(!ts) return false; const now=new Date(), up=new Date(ts); const sameDay = now.toDateString()===up.toDateString(); return sameDay || (Date.now()-ts) < DAY_MS; }
+  function findUser(u){ return users.find(x=>x.user.toLowerCase()===(u||"").toLowerCase()); }
+  function isOwner(){ return session&&session.role==="owner"; }
+  function isAdminUp(){ return session&&(session.role==="owner"||session.role==="admin"); }
+  function canPrivate(){ return session&&["owner","admin","private"].includes(session.role); }
+  function urlFor(blob){ const u=URL.createObjectURL(blob); objectURLs.push(u); return u; }
+  function avg(a){ return a.length?(a.reduce((x,y)=>x+y,0)/a.length):0; }
+  function extOf(name){ return (name.split(".").pop()||"").toUpperCase(); }
+
+  async function logActivity(icon,text,sub){ const item={id:Date.now()+Math.random(),ts:Date.now(),icon,text,sub:sub||""}; activity.unshift(item); activity=activity.slice(0,60); try{await idbPut("activity",item);}catch(e){} }
+
+  function probeVideo(file){ return new Promise(res=>{ const v=document.createElement("video"); const u=URL.createObjectURL(file); v.preload="metadata"; v.onloadedmetadata=()=>{ const d={ width:v.videoWidth, height:v.videoHeight, duration:v.duration }; URL.revokeObjectURL(u); res(d); }; v.onerror=()=>{ URL.revokeObjectURL(u); res({}); }; v.src=u; }); }
+
+  function toast(title,body,kind="ok"){ if(kind==="err")S.error(); else if(kind!=="info")S.success();
+    const icons={ok:"✓",err:"✕",info:"i"}; const t=document.createElement("div"); t.className="toast "+kind;
+    t.innerHTML=`<div class="tc">${icons[kind]||"✓"}</div><div><strong>${title}</strong><span>${body}</span></div>`;
+    document.getElementById("toastStack").appendChild(t);
+    setTimeout(()=>{ t.style.transition="opacity 300ms, transform 300ms"; t.style.opacity="0"; t.style.transform="translateY(10px)"; setTimeout(()=>t.remove(),320); },3400); }
+
+  function closeModal(dlg){ dlg.classList.add("closing"); setTimeout(()=>{ dlg.classList.remove("closing"); dlg.close(); },200); }
+
+  function showBanned(){ document.getElementById("bannedScreen").classList.add("show"); S.error(); }
+  function hideBanned(){ document.getElementById("bannedScreen").classList.remove("show"); }
+  document.getElementById("bannedBack").addEventListener("click",()=>{ hideBanned(); document.getElementById("adminModal").showModal(); });
+
+  function totalStorage(){ let s=0; uploads.forEach(u=>{["video","rar"].forEach(k=>{ if(u[k]&&u[k].size) s+=u[k].size; });}); return s; }
+  function refreshStats(){ const mk2=uploads.filter(u=>u.cat==="mk2").length, heavy=uploads.filter(u=>u.cat==="heavy").length;
+    const set=(id,v)=>{const el=document.getElementById(id); if(el)el.textContent=v;};
+    set("count-mk2", mk2+" clips available"); set("count-heavy", heavy+" clips available");
+    set("statUsers", users.length); set("statTotal", uploads.length); set("statStorage", fmtBytes(totalStorage())); set("statPrivate", uploads.filter(u=>u.vis==="private").length); }
+
+  function mediaDetail(clip){
+    const parts=[];
+    if(clip.video){ let d="🎬 Video"; if(clip.video.width) d+=` · ${clip.video.width}×${clip.video.height}`; if(clip.video.duration) d+=` · ${fmtDuration(clip.video.duration)}`; d+=` · ${fmtBytes(clip.video.size)}`; parts.push(d); }
+    return parts;
+  }
+  function clipCardHTML(clip,idx){
+    const rated=Number(localStorage.getItem("souls-r-"+clip.id)||0), a=avg(clip.ratings).toFixed(1);
+    const hasVideo=clip.video&&clip.video.blob, hasRar=clip.rar&&clip.rar.blob;
+    const canDownload=hasRar&&(clip.vis==="public"||canPrivate());
+    const videoURL=hasVideo?urlFor(clip.video.blob):null;
+    const detail=mediaDetail(clip);
+    const w=hasVideo?clip.video.width:0, h=hasVideo?clip.video.height:0;
+    const arStyle = (w&&h) ? `style="aspect-ratio:${w}/${h};"` : "";
+    const resBadge = (w&&h) ? `<span class="badge-res">${w}×${h}</span>` : "";
+    const newBadge = isNew(clip.date) ? `<span class="badge-new"><span class="pulse"></span>Exclusive · Just Released</span>` : "";
+    let dlBtn;
+    if(canDownload) dlBtn = `<button class="primary-btn btn-sm" data-dl="${clip.id}">↓ Download pack</button>`;
+    else if(hasRar && clip.vis==="private") dlBtn = `<button class="ghost-btn btn-sm" data-needpriv="1">🔒 Private download</button>`;
+    else dlBtn = `<button class="ghost-btn btn-sm" disabled>No pack</button>`;
+    return `
+      <article class="clip-card" style="animation-delay:${idx*60}ms">
+        <div class="clip-media ${hasVideo?"":"no-media"}" ${arStyle}>
+          <span class="badge-vis ${clip.vis==="private"?"private":""}">${clip.vis==="private"?"🔒 Private":"Public"}</span>
+          <div class="badge-stack">${newBadge}${resBadge}</div>
+          ${hasVideo?`<video src="${videoURL}" controls preload="metadata" playsinline></video>`:`<div class="media-placeholder"><span class="ic">🎬</span><span>No media attached</span></div>`}
+        </div>
+        <div class="clip-body">
+          <div>
+            <div class="clip-title">${clip.title}</div>
+            <div class="clip-meta"><span>${catNames[clip.cat]}</span><span class="dot"></span><span>Uploaded ${fmtDate(clip.date)}</span><span class="dot"></span><span>by ${clip.by}</span></div>
+            ${detail.length?`<div class="clip-meta" style="margin-top:8px;">${detail.map(d=>`<span>${d}</span>`).join('<span class="dot"></span>')}</div>`:""}
+          </div>
+          <div class="clip-footer">
+            <div class="stars" data-id="${clip.id}">
+              ${[1,2,3,4,5].map(n=>`<span class="star ${n<=rated?'on':''}" data-n="${n}">★</span>`).join('')}
+              <span class="rating-info">${a} · ${clip.ratings.length}</span>
+            </div>
+            ${dlBtn}
+          </div>
+        </div>
+      </article>`;
+  }
+
+  let currentCat="mk2";
+  function showSkeleton(grid,n=4){ grid.innerHTML=Array.from({length:n}).map(()=>`<div class="skeleton sk-card"></div>`).join(""); }
+  function renderCategory(cat){ currentCat=cat; const grid=document.getElementById("clipsGrid"); document.getElementById("catTitle").textContent=catNames[cat]; showSkeleton(grid);
+    setTimeout(()=>{ const list=uploads.filter(u=>u.cat===cat);
+      document.getElementById("catCount").textContent=list.length+" clips";
+      grid.innerHTML=list.length?list.map((c,i)=>clipCardHTML(c,i)).join(""):`<div class="empty"><strong>No clips yet</strong>Uploads will appear here.</div>`;
+      wireClips(grid); },260); }
+  function renderRoom(){ const grid=document.getElementById("roomGrid"); showSkeleton(grid,2);
+    setTimeout(()=>{ const list=uploads.filter(u=>u.vis==="private"); grid.innerHTML=list.length?list.map((c,i)=>clipCardHTML(c,i)).join(""):`<div class="empty"><strong>No private clips yet</strong>When the team uploads private content, it appears here.</div>`; wireClips(grid); },240); }
+  function renderProfile(username){ const u=findUser(username); if(!u) return;
+    document.getElementById("profileHead").innerHTML=`<div class="profile-avatar">${u.role==="owner"?"👑":"👤"}</div><div><h2>${u.user}</h2><div class="meta"><span class="tag ${u.role}">${u.role}</span>${u.banned?'<span class="tag banned">banned</span>':''}<span>Joined ${fmtDate(u.created||Date.now())}</span><span>${uploads.filter(x=>x.by===u.user).length} uploads</span></div></div>`;
+    const grid=document.getElementById("profileGrid"); const list=uploads.filter(x=>x.by===u.user);
+    grid.innerHTML=list.length?list.map((c,i)=>clipCardHTML(c,i)).join(""):`<div class="empty"><strong>No uploads from ${u.user}</strong>This account hasn't published anything yet.</div>`;
+    wireClips(grid); showView("view-profile"); }
+
+  function wireClips(scope){
+    scope.querySelectorAll(".stars").forEach(group=>{ const id=group.dataset.id, stars=group.querySelectorAll(".star");
+      stars.forEach(star=>{ star.addEventListener("mouseenter",()=>{const n=+star.dataset.n; stars.forEach(s=>s.classList.toggle("on",+s.dataset.n<=n));});
+        star.addEventListener("click", async ()=>{ S.star(); const n=+star.dataset.n; const clip=uploads.find(u=>String(u.id)===String(id)); clip.ratings.push(n); localStorage.setItem("souls-r-"+id,n); try{await idbPut("uploads",clip);}catch(e){}
+          toast("Thanks for rating",`${clip.title}: ${n} / 5`); if(scope.id==="roomGrid")renderRoom(); else if(scope.id==="profileGrid"){} else renderCategory(currentCat); }); });
+      group.addEventListener("mouseleave",()=>{ const s0=Number(localStorage.getItem("souls-r-"+id)||0); stars.forEach(s=>s.classList.toggle("on",+s.dataset.n<=s0)); }); });
+    scope.querySelectorAll("[data-dl]").forEach(btn=>btn.addEventListener("click",()=>{ const clip=uploads.find(u=>String(u.id)===String(btn.dataset.dl)); if(clip&&clip.rar&&clip.rar.blob){ downloadBlob(clip.rar.blob,clip.rar.name); toast("Download started",clip.rar.name); logActivity("↓","Download",`${clip.rar.name} by ${session?session.user:"guest"}`); } }));
+    scope.querySelectorAll("[data-needpriv]").forEach(btn=>btn.addEventListener("click",()=>{ S.tap(); toast("Private members only","Log in with a private account to download this pack.","err"); document.getElementById("privateModal").showModal(); }));
+  }
+  function downloadBlob(blob,name){ const u=URL.createObjectURL(blob); const a=document.createElement("a"); a.href=u; a.download=name; a.click(); setTimeout(()=>URL.revokeObjectURL(u),4000); }
+
+  function showView(id){ document.querySelectorAll(".view").forEach(v=>v.classList.remove("active")); document.getElementById(id).classList.add("active"); window.scrollTo({top:0,behavior:"smooth"}); }
+  document.querySelectorAll(".category-card").forEach(c=>c.addEventListener("click",()=>{ renderCategory(c.dataset.cat); showView("view-category"); }));
+  document.querySelectorAll("[data-back]").forEach(b=>b.addEventListener("click",()=>{ S.tap(); showView(b.dataset.back); }));
+  document.getElementById("brandHome").addEventListener("click",()=>showView("view-home"));
+  document.getElementById("openRoom").addEventListener("click",()=>{ renderRoom(); showView("view-room"); });
+  document.getElementById("adminPill").addEventListener("click",()=>{ if(isAdminUp()){ renderUploadList(); renderLibrary(); renderUserList(); renderRecent(); refreshStats(); showView("view-dash"); } });
+
+  document.querySelectorAll(".tab").forEach(tab=>tab.addEventListener("click",()=>{ if(tab.dataset.tab==="users"&&!isOwner()){ toast("Owner only","Only the owner manages accounts.","err"); return; } S.tap();
+    document.querySelectorAll(".tab").forEach(t=>t.classList.remove("active")); document.querySelectorAll(".tab-panel").forEach(p=>p.classList.remove("active"));
+    tab.classList.add("active"); document.getElementById("panel-"+tab.dataset.tab).classList.add("active");
+    if(tab.dataset.tab==="activity") renderActivity(); if(tab.dataset.tab==="library") renderLibrary(); }));
+
+  document.querySelectorAll(".pw-toggle").forEach(t=>t.addEventListener("click",(e)=>{ e.preventDefault(); const i=document.getElementById(t.dataset.pw); i.type=i.type==="password"?"text":"password"; }));
+
+  document.getElementById("clearLogBtn").addEventListener("click", async ()=>{ if(!isAdminUp()){ toast("Not allowed","Admins and the owner only.","err"); return; }
+    activity=[]; try{await idbClear("activity");}catch(e){} renderActivity(); toast("Log cleared","Activity history wiped."); });
+
+  function playLoginAnim(user,role,done){ const overlay=document.getElementById("loginOverlay"), anim=document.getElementById("loginAnim"); anim.classList.remove("done");
+    document.getElementById("loginStatus").textContent="Authenticating…"; document.getElementById("loginSub").textContent="Verifying credentials";
+    overlay.classList.add("show"); S.login();
+    setTimeout(()=>{ anim.classList.add("done"); document.getElementById("loginStatus").textContent="Welcome, "+user; document.getElementById("loginSub").textContent="Signed in as "+role; S.success(); },1100);
+    setTimeout(()=>{ overlay.classList.remove("show"); done(); },2050); }
+
+  function applySession(u){ session={user:u.user,role:u.role};
+    document.getElementById("openRoom").style.display=canPrivate()?"inline-flex":"none";
+    const pill=document.getElementById("adminPill");
+    if(isAdminUp()){ pill.classList.add("show"); pill.classList.toggle("owner",u.role==="owner"); document.getElementById("apName").textContent=u.user+" · "+u.role; document.getElementById("apAvatar").textContent=u.role==="owner"?"👑":"🛡"; }
+    else pill.classList.remove("show");
+    document.getElementById("openAdmin").textContent="Logout";
+    document.getElementById("tabUsers").style.display=isOwner()?"":"none"; }
+  function clearSessionUI(){ session=null; document.getElementById("adminPill").classList.remove("show","owner"); document.getElementById("openRoom").style.display="none"; document.getElementById("openAdmin").textContent="Login"; }
+
+  function setRemember(u){ try{ localStorage.setItem(REMEMBER_KEY, JSON.stringify({ user:u.user, pass:u.pass })); }catch(e){} }
+  function clearRemember(){ try{ localStorage.removeItem(REMEMBER_KEY); }catch(e){} }
+  function tryRemembered(){ try{ const raw=localStorage.getItem(REMEMBER_KEY); if(!raw) return; const s=JSON.parse(raw); const u=findUser(s.user);
+    if(u && u.pass===s.pass){ if(u.banned){ clearRemember(); showBanned(); return; } applySession(u); toast("Welcome back", u.user+", remembered on this device.","info"); } }catch(e){} }
+
+  const adminModal=document.getElementById("adminModal"), privateModal=document.getElementById("privateModal");
+  document.getElementById("openAdmin").addEventListener("click",()=>{ if(session){ clearSessionUI(); clearRemember(); renderCategory(currentCat); showView("view-home"); toast("Signed out","Session ended.","info"); return; } S.tap(); adminModal.showModal(); });
+  document.getElementById("openPrivate").addEventListener("click",()=>{ S.tap(); privateModal.showModal(); });
+  document.querySelectorAll("[data-close]").forEach(b=>b.addEventListener("click",()=>closeModal(document.getElementById(b.dataset.close))));
+  [adminModal,privateModal].forEach(d=>d.addEventListener("click",e=>{ if(e.target===d) closeModal(d); }));
+
+  function finishLogin(u,remember,modal,afterView){ if(remember) setRemember(u); closeModal(modal); logActivity("→","Login",u.user+" signed in");
+    playLoginAnim(u.user,u.role,()=>{ applySession(u);
+      if(afterView==="dash"&&isAdminUp()){ renderUploadList(); renderLibrary(); renderUserList(); renderRecent(); refreshStats(); showView("view-dash"); }
+      else if(afterView==="room"){ renderRoom(); showView("view-room"); }
+      else { renderCategory(currentCat); showView("view-home"); }
+      toast("Welcome "+u.user,"Signed in as "+u.role+"."); }); }
+
+  document.getElementById("adminSubmit").addEventListener("click",()=>{ const msg=document.getElementById("adminMsg"); msg.className="form-msg";
+    const u=document.getElementById("adminUser").value.trim(), p=document.getElementById("adminPass").value, remember=document.getElementById("adminRemember").checked;
+    const found=findUser(u); if(!found||found.pass!==p){ msg.textContent="Wrong username or password."; S.error(); return; }
+    if(found.banned){ closeModal(adminModal); showBanned(); return; }
+    document.getElementById("adminUser").value=""; document.getElementById("adminPass").value="";
+    finishLogin(found,remember,adminModal,(found.role==="owner"||found.role==="admin")?"dash":"room"); });
+
+  document.getElementById("privSubmit").addEventListener("click",()=>{ const msg=document.getElementById("privMsg"); msg.className="form-msg";
+    const u=document.getElementById("privUser").value.trim(), p=document.getElementById("privPass").value, remember=document.getElementById("privRemember").checked;
+    const found=findUser(u); if(!found||found.pass!==p){ msg.textContent="Wrong username or password."; S.error(); return; }
+    if(found.banned){ closeModal(privateModal); showBanned(); return; }
+    document.getElementById("privUser").value=""; document.getElementById("privPass").value="";
+    finishLogin(found,remember,privateModal,"room"); });
+
+  const RAR_EXT=[".rar",".zip",".7z"]; const picked={video:null,rar:null,videoMeta:{}};
+  function showFileInfo(id,rows){ const box=document.getElementById(id); box.innerHTML=rows.map(r=>`<div class="fi-row"><span>${r[0]}</span><b>${r[1]}</b></div>`).join(""); box.classList.add("show"); }
+  function hideFileInfo(id){ const box=document.getElementById(id); box.classList.remove("show"); box.innerHTML=""; }
+
+  function setupDrop(zoneId,inputId,key,exts,accept,infoId){ const zone=document.getElementById(zoneId), input=document.getElementById(inputId), strong=zone.querySelector("strong"), base=strong.textContent;
+    async function take(file){
+      if(exts){ const ok=exts.some(e=>file.name.toLowerCase().endsWith(e)); if(!ok){ zone.classList.remove("filled"); zone.classList.add("error"); strong.textContent="✗ Only "+exts.join(", ").toUpperCase(); picked[key]=null; if(infoId)hideFileInfo(infoId); toast("Wrong file type","Pack must be .rar, .zip or .7z.","err"); return; } }
+      if(accept&&!file.type.startsWith(accept)){ zone.classList.remove("filled"); zone.classList.add("error"); strong.textContent="✗ Wrong type"; picked[key]=null; if(infoId)hideFileInfo(infoId); toast("Wrong file type",`Expected a ${accept} file.`,"err"); return; }
+      picked[key]=file; zone.classList.remove("error"); zone.classList.add("filled"); strong.textContent="✓ "+file.name;
+      if(key==="video"){ const m=await probeVideo(file); picked.videoMeta=m; showFileInfo(infoId,[["File name",file.name],["Format",extOf(file.name)],["Resolution", m.width?`${m.width} × ${m.height}`:"unknown"],["Orientation", orientLabel(m.width,m.height)||"unknown"],["Duration", m.duration?fmtDuration(m.duration):"unknown"],["Size",fmtBytes(file.size)]]); }
+      else if(infoId){ showFileInfo(infoId,[["File name",file.name],["Format",extOf(file.name)],["Size",fmtBytes(file.size)]]); }
+    }
+    input.addEventListener("change",()=>{ if(input.files[0]) take(input.files[0]); });
+    ["dragover","dragenter"].forEach(ev=>zone.addEventListener(ev,e=>{e.preventDefault();zone.classList.add("drag");}));
+    ["dragleave","drop"].forEach(ev=>zone.addEventListener(ev,e=>{e.preventDefault();zone.classList.remove("drag");}));
+    zone.addEventListener("drop",e=>{ if(e.dataTransfer.files[0]) take(e.dataTransfer.files[0]); });
+    zone._reset=()=>{ picked[key]=null; zone.classList.remove("filled","error"); strong.textContent=base; input.value=""; if(infoId)hideFileInfo(infoId); }; }
+  setupDrop("dropVideo","fileVideo","video",null,"video","infoVideo");
+  setupDrop("dropRar","fileRar","rar",RAR_EXT,null,"infoRar");
+
+  document.getElementById("publishBtn").addEventListener("click", async ()=>{ if(!isAdminUp()){ toast("Not allowed","Admins and the owner only.","err"); return; }
+    const title=document.getElementById("upTitle").value.trim(), cat=document.getElementById("upCat").value, vis=document.getElementById("upVis").value;
+    if(!title){ toast("Missing title","Give the upload a title first.","err"); return; }
+    if(!picked.video&&!picked.rar){ toast("Nothing attached","Add a video or a pack.","err"); return; }
+    const prog=document.getElementById("upProgress"), bar=prog.querySelector("span"), btn=document.getElementById("publishBtn");
+    prog.classList.add("show"); bar.style.width="0%"; btn.disabled=true; let p=0; const iv=setInterval(()=>{ p+=3; bar.style.width=Math.min(p,90)+"%"; },40);
+    function pack(f,meta){ if(!f) return null; const o={name:f.name,type:f.type||"application/octet-stream",size:f.size,blob:f}; if(meta){ if(meta.width)o.width=meta.width; if(meta.height)o.height=meta.height; if(meta.duration)o.duration=meta.duration; } return o; }
+    const rec={ id:Date.now(), cat, vis, title, desc:"", date:Date.now(), by:session.user, video:pack(picked.video,picked.videoMeta), rar:pack(picked.rar), ratings:[] };
+    try{ await idbPut("uploads",rec); }catch(e){ toast("Save failed","Storage error, try a smaller file.","err"); btn.disabled=false; clearInterval(iv); prog.classList.remove("show"); return; }
+    uploads.unshift(rec); await logActivity("⬆","Upload published",`${title} (${catNames[cat]}, ${vis}) by ${session.user}`);
+    clearInterval(iv); bar.style.width="100%";
+    setTimeout(()=>{ prog.classList.remove("show"); bar.style.width="0%"; btn.disabled=false;
+      document.getElementById("upTitle").value="";
+      picked.videoMeta={};
+      document.getElementById("dropVideo")._reset(); document.getElementById("dropRar")._reset();
+      refreshStats(); renderUploadList(); renderLibrary(); renderRecent();
+      toast("Upload published",`${title} saved at original quality.`); },450); });
+
+  const editModal=document.getElementById("editModal"); let editingId=null;
+  function openEdit(id){ const u=uploads.find(x=>String(x.id)===String(id)); if(!u) return; editingId=id;
+    document.getElementById("editTitle").value=u.title; document.getElementById("editCat").value=u.cat; document.getElementById("editVis").value=u.vis;
+    document.getElementById("editMsg").textContent=""; S.tap(); editModal.showModal(); }
+  document.getElementById("cancelEdit").addEventListener("click",()=>{ editingId=null; closeModal(editModal); });
+  editModal.addEventListener("click",e=>{ if(e.target===editModal){ editingId=null; closeModal(editModal); } });
+  document.getElementById("saveEdit").addEventListener("click", async ()=>{ if(!editingId) return; const u=uploads.find(x=>String(x.id)===String(editingId));
+    const t=document.getElementById("editTitle").value.trim(); if(!t){ document.getElementById("editMsg").textContent="Title can't be empty."; S.error(); return; }
+    u.title=t; u.cat=document.getElementById("editCat").value; u.vis=document.getElementById("editVis").value;
+    try{await idbPut("uploads",u);}catch(e){} await logActivity("✎","Upload edited",`${u.title} by ${session.user}`);
+    editingId=null; closeModal(editModal); refreshStats(); renderUploadList(document.getElementById("searchUploads").value); renderLibrary(); renderRecent(); toast("Saved","Upload details updated."); });
+
+  const deleteModal=document.getElementById("deleteModal"); let pendingDelete=null;
+  function askDelete(kind,id,label){ pendingDelete={kind,id}; document.getElementById("deleteTarget").innerHTML=`You're about to delete <b>${label}</b>`; S.tap(); deleteModal.showModal(); }
+  document.getElementById("cancelDelete").addEventListener("click",()=>{ pendingDelete=null; closeModal(deleteModal); });
+  deleteModal.addEventListener("click",e=>{ if(e.target===deleteModal){ pendingDelete=null; closeModal(deleteModal); } });
+  document.getElementById("confirmDelete").addEventListener("click", async ()=>{ if(!pendingDelete){ closeModal(deleteModal); return; }
+    const {kind,id}=pendingDelete;
+    if(kind==="upload"){ const u=uploads.find(x=>String(x.id)===String(id)); uploads=uploads.filter(x=>String(x.id)!==String(id)); try{await idbDel("uploads",u.id);}catch(e){} await logActivity("🗑","Upload deleted",`${u.title} by ${session.user}`); refreshStats(); renderUploadList(document.getElementById("searchUploads").value); renderLibrary(document.getElementById("searchLibrary").value); renderRecent(); toast("Deleted",`${u.title} removed.`); }
+    else if(kind==="user"){ users=users.filter(x=>x.user!==id); try{await idbDel("users",id);}catch(e){} await logActivity("🗑","Account deleted",id); refreshStats(); renderUserList(document.getElementById("searchUsers").value); toast("Deleted",`${id} removed.`); }
+    pendingDelete=null; closeModal(deleteModal); });
+
+  function fileSummary(u){ const parts=[]; if(u.video)parts.push(`🎬 ${u.video.width?u.video.width+"×"+u.video.height+" · ":""}${fmtBytes(u.video.size)}`); if(u.rar)parts.push("📦 "+fmtBytes(u.rar.size)); return parts.length?parts.join(" · "):"no files"; }
+  function rowThumb(u){ return u.video&&u.video.blob?`<video src="${urlFor(u.video.blob)}" muted></video>`:"📦"; }
+
+  function renderUploadList(filter=""){ const list=document.getElementById("uploadList"), q=filter.toLowerCase();
+    const rows=uploads.filter(u=>u.title.toLowerCase().includes(q)||catNames[u.cat].toLowerCase().includes(q));
+    list.innerHTML=rows.length?"":`<div class="empty" style="padding:32px;">No uploads match that search.</div>`;
+    rows.forEach(u=>{ const row=document.createElement("div"); row.className="row";
+      row.innerHTML=`<div class="row-thumb">${rowThumb(u)}</div><div class="info"><b>${u.title} <span class="tag ${u.vis==='private'?'private':''}">${u.vis}</span>${isNew(u.date)?'<span class="tag new">new</span>':''}</b><small>${catNames[u.cat]} · ${fmtDate(u.date)} · by ${u.by} · ${fileSummary(u)}</small></div>
+      <div class="row-actions"><button class="ghost-btn btn-sm" data-view="${u.id}">View</button>${u.rar?`<button class="ghost-btn btn-sm" data-dlrow="${u.id}">Download</button>`:""}<button class="ghost-btn btn-sm" data-edit="${u.id}">Edit</button><button class="ghost-btn btn-sm btn-danger" data-del="${u.id}">Delete</button></div>`;
+      list.appendChild(row); });
+    bindUploadRowActions(list); }
+
+  function renderLibrary(filter=""){ const list=document.getElementById("libraryList"); if(!list) return; const q=filter.toLowerCase();
+    const rows=[...uploads].sort((a,b)=>b.date-a.date).filter(u=>u.title.toLowerCase().includes(q)||catNames[u.cat].toLowerCase().includes(q)||u.by.toLowerCase().includes(q));
+    list.innerHTML=rows.length?"":`<div class="empty" style="padding:32px;">No sounds uploaded yet.</div>`;
+    rows.forEach(u=>{ const row=document.createElement("div"); row.className="row";
+      row.innerHTML=`<div class="row-thumb">${rowThumb(u)}</div><div class="info"><b>${u.title} <span class="tag ${u.vis==='private'?'private':''}">${u.vis}</span>${isNew(u.date)?'<span class="tag new">new</span>':''}</b><small>${catNames[u.cat]} · ${fmtDate(u.date)} · by ${u.by} · ${fileSummary(u)}</small></div>
+      <div class="row-actions"><button class="ghost-btn btn-sm" data-view="${u.id}">Play</button>${u.video?`<button class="ghost-btn btn-sm" data-dlvid="${u.id}">Video</button>`:""}${u.rar?`<button class="primary-btn btn-sm" data-dlrow="${u.id}">Pack</button>`:""}</div>`;
+      list.appendChild(row); });
+    bindLibraryRowActions(list); }
+
+  function bindUploadRowActions(list){
+    list.querySelectorAll("[data-view]").forEach(b=>b.addEventListener("click",()=>{ const u=uploads.find(x=>String(x.id)===b.dataset.view); S.tap(); renderCategory(u.cat); showView("view-category"); }));
+    list.querySelectorAll("[data-dlrow]").forEach(b=>b.addEventListener("click",()=>{ const u=uploads.find(x=>String(x.id)===b.dataset.dlrow); if(u.rar&&u.rar.blob){ downloadBlob(u.rar.blob,u.rar.name); toast("Download started",u.rar.name); } }));
+    list.querySelectorAll("[data-del]").forEach(b=>b.addEventListener("click",()=>{ const u=uploads.find(x=>String(x.id)===b.dataset.del); askDelete("upload",u.id,u.title); }));
+    list.querySelectorAll("[data-edit]").forEach(b=>b.addEventListener("click",()=>openEdit(b.dataset.edit)));
+  }
+  function bindLibraryRowActions(list){
+    list.querySelectorAll("[data-view]").forEach(b=>b.addEventListener("click",()=>{ const u=uploads.find(x=>String(x.id)===b.dataset.view); S.tap(); renderCategory(u.cat); showView("view-category"); }));
+    list.querySelectorAll("[data-dlrow]").forEach(b=>b.addEventListener("click",()=>{ const u=uploads.find(x=>String(x.id)===b.dataset.dlrow); if(u.rar&&u.rar.blob){ downloadBlob(u.rar.blob,u.rar.name); toast("Download started",u.rar.name); } }));
+    list.querySelectorAll("[data-dlvid]").forEach(b=>b.addEventListener("click",()=>{ const u=uploads.find(x=>String(x.id)===b.dataset.dlvid); if(u.video&&u.video.blob){ downloadBlob(u.video.blob,u.video.name); toast("Download started",u.video.name); } }));
+  }
+  document.getElementById("searchUploads").addEventListener("input",e=>renderUploadList(e.target.value));
+  document.getElementById("searchLibrary").addEventListener("input",e=>renderLibrary(e.target.value));
+
+  function renderRecent(){ const el=document.getElementById("recentUploads"); const rows=[...uploads].sort((a,b)=>b.date-a.date).slice(0,6);
+    el.innerHTML=rows.length?"":`<div class="empty" style="padding:24px;">No uploads yet.</div>`;
+    rows.forEach(u=>{ const row=document.createElement("div"); row.className="row"; row.innerHTML=`<div class="row-thumb">${rowThumb(u)}</div><div class="info"><b>${u.title}${isNew(u.date)?' <span class="tag new">new</span>':''}</b><small>${catNames[u.cat]} · ${fmtDateTime(u.date)}</small></div>`; el.appendChild(row); }); }
+  function renderActivity(){ const el=document.getElementById("activityLog"); el.innerHTML=activity.length?"":`<div class="empty" style="padding:24px;">No activity recorded yet.</div>`;
+    activity.slice(0,20).forEach(a=>{ const it=document.createElement("div"); it.className="act-item"; it.innerHTML=`<div class="ai">${a.icon}</div><div><b>${a.text}</b><small>${a.sub} · ${fmtDateTime(a.ts)}</small></div>`; el.appendChild(it); }); renderRecent(); }
+
+  document.getElementById("createUserBtn").addEventListener("click", async ()=>{ if(!isOwner()){ toast("Owner only","Only the owner creates accounts.","err"); return; }
+    const u=document.getElementById("nuUser").value.trim(), p=document.getElementById("nuPass").value, role=document.getElementById("nuRole").value;
+    if(!u||!p){ toast("Missing info","Username and password are required.","err"); return; }
+    if(findUser(u)){ toast("Taken","That username already exists.","err"); return; }
+    const nu={user:u,pass:p,role,created:Date.now(),banned:false}; users.push(nu); try{await idbPut("users",nu);}catch(e){} await logActivity("＋","Account created",`${u} added as ${role}`);
+    document.getElementById("nuUser").value=""; document.getElementById("nuPass").value=""; refreshStats(); renderUserList(); toast("Account created",`${u} added as ${role}.`); });
+
+  async function saveUser(u){ try{await idbPut("users",u);}catch(e){} }
+  function renderUserList(filter=""){ const list=document.getElementById("userList"), q=filter.toLowerCase(); const rows=users.filter(x=>x.user.toLowerCase().includes(q)); list.innerHTML="";
+    rows.forEach(x=>{ const isO=x.role==="owner"; const row=document.createElement("div"); row.className="row"+(x.banned?" banned":"");
+      let actions;
+      if(isO){ actions=`<span class="tag owner">full control</span>`; }
+      else {
+        const roleBtns = `${x.role==="admin"?`<button class="ghost-btn btn-sm" data-demote="${x.user}">Remove admin</button>`:`<button class="ghost-btn btn-sm" data-promote="${x.user}">Make admin</button>`} ${x.role==="private"?`<button class="ghost-btn btn-sm" disabled>Private ✓</button>`:`<button class="ghost-btn btn-sm" data-toprivate="${x.user}">Set private</button>`}`;
+        const banBtn = x.banned ? `<button class="ghost-btn btn-sm btn-warn" data-unban="${x.user}">Unban</button>` : `<button class="ghost-btn btn-sm btn-warn" data-ban="${x.user}">Ban user</button>`;
+        actions = `${roleBtns} ${banBtn} <button class="ghost-btn btn-sm btn-danger" data-deluser="${x.user}">Delete</button>`;
+      }
+      row.innerHTML=`<div class="row-thumb clickable" data-prof="${x.user}">${isO?"👑":(x.banned?"⛔":"👤")}</div><div class="info clickable" data-prof="${x.user}"><b>${x.user} <span class="tag ${x.role}">${x.role}</span>${x.banned?'<span class="tag banned">banned</span>':''}</b><small>${uploads.filter(z=>z.by===x.user).length} uploads · joined ${fmtDate(x.created||Date.now())}</small></div><div class="row-actions">${actions}</div>`;
+      list.appendChild(row); });
+    list.querySelectorAll("[data-prof]").forEach(b=>b.addEventListener("click",()=>renderProfile(b.dataset.prof)));
+    list.querySelectorAll("[data-promote]").forEach(b=>b.addEventListener("click", async ()=>{ const u=findUser(b.dataset.promote); u.role="admin"; await saveUser(u); await logActivity("↑","Role change",`${u.user} promoted to admin`); renderUserList(document.getElementById("searchUsers").value); toast("Promoted",`${u.user} is now admin.`); }));
+    list.querySelectorAll("[data-demote]").forEach(b=>b.addEventListener("click", async ()=>{ const u=findUser(b.dataset.demote); u.role="private"; await saveUser(u); await logActivity("↓","Role change",`${u.user} set to private`); renderUserList(document.getElementById("searchUsers").value); toast("Admin removed",`${u.user} is now private.`); }));
+    list.querySelectorAll("[data-toprivate]").forEach(b=>b.addEventListener("click", async ()=>{ const u=findUser(b.dataset.toprivate); u.role="private"; await saveUser(u); renderUserList(document.getElementById("searchUsers").value); toast("Private access",`${u.user} set to private.`); }));
+    list.querySelectorAll("[data-ban]").forEach(b=>b.addEventListener("click", async ()=>{ const u=findUser(b.dataset.ban); u.banned=true; await saveUser(u); await logActivity("⛔","User banned",`${u.user} banned by ${session.user}`); renderUserList(document.getElementById("searchUsers").value); toast("Banned",`${u.user} is now banned.`,"err"); }));
+    list.querySelectorAll("[data-unban]").forEach(b=>b.addEventListener("click", async ()=>{ const u=findUser(b.dataset.unban); u.banned=false; await saveUser(u); await logActivity("✔","User unbanned",`${u.user} unbanned by ${session.user}`); renderUserList(document.getElementById("searchUsers").value); toast("Unbanned",`${u.user} can access again.`); }));
+    list.querySelectorAll("[data-deluser]").forEach(b=>b.addEventListener("click",()=>askDelete("user",b.dataset.deluser,b.dataset.deluser)));
+  }
+  document.getElementById("searchUsers").addEventListener("input",e=>renderUserList(e.target.value));
+
+  window.addEventListener("beforeunload",()=>{ objectURLs.forEach(u=>{ try{URL.revokeObjectURL(u);}catch(e){} }); });
+
+  (async function boot(){
+    try{
+      db=await openDB();
+      users=await idbGetAll("users"); uploads=await idbGetAll("uploads"); activity=(await idbGetAll("activity")).sort((a,b)=>b.ts-a.ts);
+      users.forEach(u=>{ if(typeof u.banned==="undefined") u.banned=false; });
+      let owner=findUser(OWNER.user);
+      if(!owner){ users.push({...OWNER}); await idbPut("users",{...OWNER}); }
+      else { if(owner.role!=="owner") owner.role="owner"; owner.banned=false; await idbPut("users",owner); }
+      const seeded=await idbGet("meta","seeded");
+      if(!seeded&&uploads.length===0){ const seed=[
+        { id:1, cat:"mk2", vis:"public", title:"MK2 single shot", desc:"", date:Date.now()-86400000*4, by:"Xalmarii", video:null, rar:null, ratings:[5,4,5,4] },
+        { id:2, cat:"heavy", vis:"public", title:"Heavy Pistol boom", desc:"", date:Date.now()-86400000*6, by:"Xalmarii", video:null, rar:null, ratings:[5,5,4] } ];
+        for(const s of seed){ await idbPut("uploads",s); uploads.push(s); } await idbPut("meta",{key:"seeded",value:true}); }
+      uploads.sort((a,b)=>b.date-a.date); refreshStats(); tryRemembered();
+    }catch(err){ console.warn("Storage init issue:",err); users=[{...OWNER}]; refreshStats(); tryRemembered(); toast("Storage limited","Private/incognito mode may block permanent saving.","info"); }
+  })();
+  </script>
+</body>
+</html>
